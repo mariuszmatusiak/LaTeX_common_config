@@ -18,8 +18,6 @@ jobs:
         filename: common_doc.tex
         options: -interaction=nonstopmode -file-line-error -outdir=output_
 
-    - name: Make a doc
-      run: make
 
     - name: Clear auxiliary files
       run: make clean
