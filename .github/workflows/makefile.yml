@@ -1,0 +1,22 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: hspaans/latexmk-action@v2.1.1
+
+    - name: Make a doc
+      run: make
+
+    - name: Clear auxiliary files
+      run: make clean
