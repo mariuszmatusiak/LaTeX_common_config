@@ -14,6 +14,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - uses: hspaans/latexmk-action@v2.1.1
+      with:
+        filename: common_doc.tex
+        options: -interaction=nonstopmode -file-line-error -outdir=output_
 
     - name: Make a doc
       run: make
